@@ -1,14 +1,10 @@
-﻿using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
-using Android.Graphics.Drawables;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 
 namespace Scorrimento;
 
-[Activity(Label = "App consentite")]
+[Activity(Label = "Allowed apps")]
 public class AppListActivity : Activity
 {
     private AppAdapter? _adapter;

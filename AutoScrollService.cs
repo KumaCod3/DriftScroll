@@ -1,18 +1,17 @@
 ﻿using Android.AccessibilityServices;
-using Android.App;
 using Android.Runtime;
 using Android.Util;
 using Android.Views;
 using Android.Views.Accessibility;
 using Android.OS;
-using Android.Widget;
 using Android.Provider;
 
 
 namespace Scorrimento;
 
 [Service(
-    Name = "com.companyname.Scorrimento.AutoScrollService",
+    Name = "com.kumacod3.driftscroll.AutoScrollService",
+    Label = "@string/app_name",
     Permission = "android.permission.BIND_ACCESSIBILITY_SERVICE",
     Exported = true)]
 [IntentFilter(new[] { "android.accessibilityservice.AccessibilityService" })]
@@ -233,7 +232,7 @@ public class AutoScrollService : AccessibilityService
         path.MoveTo(px, py);
 
         var stroke = new GestureDescription.StrokeDescription(path, 0, 1);
-        var gesture = new GestureDescription.Builder().AddStroke(stroke).Build();
+        var gesture = new GestureDescription.Builder().AddStroke(stroke)!.Build()!;
         DispatchGesture(gesture, null, null);
     }
 
@@ -250,7 +249,7 @@ public class AutoScrollService : AccessibilityService
         path.LineTo(_x, _yEnd);
 
         var stroke = new GestureDescription.StrokeDescription(path, 0, _durationMs);
-        var gesture = new GestureDescription.Builder().AddStroke(stroke).Build();
+        var gesture = new GestureDescription.Builder().AddStroke(stroke)!.Build()!;
 
         _seq++;
         _lastDispatch = SystemClock.ElapsedRealtime();

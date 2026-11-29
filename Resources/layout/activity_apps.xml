@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android:text="Il pannello comparirà solo nelle app spuntate"
+        android:text="Select the apps where the floating panel should appear"
         android:textSize="14sp" />
 
 	<ListView

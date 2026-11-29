@@ -11,13 +11,13 @@
     	android:id="@+id/panelSwitch"
     	android:layout_width="wrap_content"
     	android:layout_height="wrap_content"
-    	android:text="Pannello attivo"
+    	android:text="Panel enabled"
     	android:textSize="20sp" />
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginTop="32dp"
-		android:text="Velocità"
+		android:text="Speed"
 		android:textSize="16sp" />
 
 		<LinearLayout
@@ -30,19 +30,19 @@
 				android:id="@+id/btnSlow"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="Lento" />
+				android:text="Slow" />
 
 			<Button
 				android:id="@+id/btnMedium"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="Medio" />
+				android:text="Medium" />
 
 			<Button
 				android:id="@+id/btnFast"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="Veloce" />
+				android:text="Fast" />
 
 		</LinearLayout>
 	<Button
@@ -50,5 +50,5 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginTop="16dp"
-    android:text="Scegli app" />
+    android:text="Choose apps" />
 </LinearLayout>

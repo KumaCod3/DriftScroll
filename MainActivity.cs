@@ -40,7 +40,7 @@ public class MainActivity : Activity
         {
             if (e.IsChecked)
             {
-                Toast.MakeText(this, "Attiva prima il servizio in Accessibilità", ToastLength.Long)?.Show();
+                Toast.MakeText(this, "Enable the service in Accessibility settings first", ToastLength.Long)?.Show();
                 StartActivity(new Intent(Settings.ActionAccessibilitySettings));
             }
             SetSwitch(false);   // senza servizio non può essere attivo

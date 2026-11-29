@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+	<Switch
+    	android:id="@+id/panelSwitch"
+    	android:layout_width="wrap_content"
+    	android:layout_height="wrap_content"
+    	android:text="Pannello attivo"
+    	android:textSize="20sp" />
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="32dp"
+		android:text="Velocità"
+		android:textSize="16sp" />
+
+		<LinearLayout
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="8dp"
+			android:orientation="horizontal">
+
+			<Button
+				android:id="@+id/btnSlow"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Lento" />
+
+			<Button
+				android:id="@+id/btnMedium"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Medio" />
+
+			<Button
+				android:id="@+id/btnFast"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Veloce" />
+
+		</LinearLayout>
+	<Button
+    android:id="@+id/btnApps"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:text="Scegli app" />
+</LinearLayout>

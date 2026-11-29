@@ -1,0 +1,5 @@
+<resources>
+	<string name="app_name">DriftScroll</string>
+    <string name="app_text">Self Scrolling for Android</string>
+	<string name="service_description">Self Scrolling</string>
+</resources>

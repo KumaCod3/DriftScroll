@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent"
+    android:padding="4dp">
+
+	<TextView
+        android:id="@+id/dragHandle"
+        android:layout_width="64dp"
+        android:layout_height="12dp" />
+
+	<Button
+        android:id="@+id/ovBtnUp"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/overlay_btn_bg"
+        android:stateListAnimator="@null"
+        android:elevation="0dp"
+        android:textColor="#CCFFFFFF"
+        android:text="▲"
+        android:textSize="20sp" />
+
+	<Button
+        android:id="@+id/ovBtnDown"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/overlay_btn_bg"
+        android:stateListAnimator="@null"
+        android:elevation="0dp"
+        android:textColor="#CCFFFFFF"
+        android:text="▲"
+        android:textSize="20sp" />
+
+</LinearLayout>

@@ -1,0 +1,61 @@
+# --- Build output ---
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.apk
+*.aab
+*.apks
+
+# --- Signing keys and secrets (NEVER commit these) ---
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.snk
+keystore.properties
+*.env
+
+# --- Visual Studio ---
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vsidx
+*.rsuser
+*.DotSettings.user
+launchSettings.json.user
+
+# --- Visual Studio Code ---
+.vscode/
+
+# --- JetBrains Rider ---
+.idea/
+*.sln.iml
+
+# --- .NET ---
+*.dll.config
+project.lock.json
+artifacts/
+TestResults/
+*.log
+*.binlog
+*.nupkg
+.nuget/
+
+# --- Android ---
+local.properties
+*.class
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

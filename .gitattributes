@@ -1,0 +1,23 @@
+# Normalize line endings: Git decides, files are checked out natively
+* text=auto
+
+# Source and config files
+*.cs        text diff=csharp
+*.csproj    text
+*.sln       text eol=crlf
+*.xml       text
+*.axml      text
+*.json      text
+*.md        text
+*.txt       text
+
+# Binary files (no conversion, no diff)
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.webp      binary
+*.ico       binary
+*.apk       binary
+*.aab       binary
+*.keystore  binary
+*.jks       binary

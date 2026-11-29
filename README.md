@@ -139,3 +139,8 @@ Issues and pull requests are welcome. If you report a bug, please include your d
 ## License
 
 Released under the [MIT License](LICENSE). Add a `LICENSE` file to the repository (GitHub can create one for you from the "Add file" menu).
+
+## AI assistance
+
+This project was developed with the help of an AI assistant (Claude, by Anthropic).
+The code was reviewed, tested on real devices and is maintained by the author.

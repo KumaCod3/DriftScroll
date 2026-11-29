@@ -29,6 +29,8 @@ public class MainActivity : Activity
         _btnSlow!.Click += (s, e) => SetSpeed(3000);
         _btnMedium!.Click += (s, e) => SetSpeed(2000);
         _btnFast!.Click += (s, e) => SetSpeed(1400);
+        FindViewById<Button>(Resource.Id.btnApps)!.Click += (s, e) =>
+        StartActivity(new Intent(this, typeof(AppListActivity)));
     }
     
     private void OnSwitchChanged(object? sender, CompoundButton.CheckedChangeEventArgs e)

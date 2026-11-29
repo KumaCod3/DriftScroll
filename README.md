@@ -1,54 +1,72 @@
 # DriftScroll
 
-A small Android app that scrolls other apps for you, slowly and smoothly, hands-free.
+**Hands-free auto-scroll for Android.** A floating ▲ / ▼ panel that slowly and smoothly scrolls any app for you: articles, feeds, ebooks, documents, recipes, sheet music.
 
-Open a long article, a feed or a document, tap ▼, and let it drift. Tap again (or swipe with your finger) to stop.
+[![Latest release](https://img.shields.io/github/v/release/KumaCod3/DriftScroll)](../../releases/latest)
+[![License: MIT](https://img.shields.io/github/license/KumaCod3/DriftScroll)](LICENSE)
+![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-green)
 
-Built with **C# and .NET for Android** (no MAUI), using an Android Accessibility Service.
+<table>
+  <tr>
+    <td align="center"><img src="assets/MainMenu.jpg" width="240" alt="DriftScroll main screen"><br><sub>Main screen</sub></td>
+    <td align="center"><img src="assets/ChooseApp.jpg" width="240" alt="Choosing the apps where the panel appears"><br><sub>Choose the apps</sub></td>
+    <td align="center"><img src="assets/ScrollExample.jpg" width="240" alt="The floating panel on top of Chrome"><br><sub>The panel on top of Chrome</sub></td>
+  </tr>
+</table>
+
+Open something long, tap ▼ and let it drift. Tap again, or touch the screen, to stop.
+
+Built with **C# and .NET for Android** (no MAUI) on top of an Android Accessibility Service.
 
 ---
 
+## Why DriftScroll?
+
+- Reading a long article or an ebook with your hands busy (cooking, eating, playing an instrument)
+- Following a script, lyrics or sheet music while you perform
+- Letting a feed or document scroll at a comfortable pace
+- Reducing repetitive swiping for people who find it tiring or difficult
+
 ## Features
 
-- **Floating ▲ / ▼ buttons** that sit on top of other apps
+- **Floating ▲ / ▼ buttons** above other apps
 - **One tap to start, one tap to stop**: pressing either button while scrolling stops it
 - **Touch to stop**: swiping the screen yourself interrupts the auto-scroll
 - **Three speeds**: slow, medium, fast (remembered between launches)
-- **Per-app control**: pick the apps where the panel should appear; it is hidden everywhere else
-- **Draggable panel**: move it anywhere by dragging the buttons
-- **Semi-transparent design** that stays out of the way
-- **Always ready**: runs as an accessibility service, survives closing the app and restarting the phone
-- **No ads, no accounts, no analytics**
+- **Per-app control**: choose the apps where the panel appears; it stays hidden everywhere else
+- **Draggable panel** with semi-transparent buttons
+- **Always ready**: runs as an accessibility service and survives closing the app and restarting the phone
+- **No ads, no accounts, no analytics, no internet permission**
 
 ## Download
 
-Get the latest APK from the [**Releases**](../../releases) page.
+Get the latest APK from the [**Releases**](../../releases/latest) page.
 
 > Requires **Android 7.0 (API 24)** or newer.
 
 ## Installation
 
-1. Download the APK and open it on your phone. Allow installation from unknown sources if asked.
-2. Open **DriftScroll**, then switch on **Pannello attivo** (Panel active). You will be sent to the Accessibility settings.
-3. Go to **Settings → Accessibility → Installed apps** (or *Downloaded apps*), tap **DriftScroll** and turn it on.
-4. In the app, tap **Scegli app** (Choose apps) and tick the apps where you want the panel to appear.
+1. Download `DriftScroll-<version>.apk` and open it. Allow installation from unknown sources if asked.
+2. Open **DriftScroll**. Turn on the panel switch: you will be taken to the Accessibility settings.
+3. Go to **Settings → Accessibility → Installed apps** (or *Downloaded apps*), tap **DriftScroll** and enable it.
+4. Back in the app, tap **Choose apps** and tick the apps where the panel should appear.
 5. Open one of those apps: the ▲ / ▼ panel appears.
 
-### If the Accessibility switch is greyed out
+### The Accessibility switch is greyed out
 
 Android 13+ blocks sensitive permissions for apps installed outside the Play Store:
 
 1. **Settings → Apps → DriftScroll**
 2. Tap **⋮** (top right) → **Allow restricted settings**
-3. Go back and enable the accessibility service.
+3. Return to Accessibility and enable the service.
 
-Tip: if the option is missing, try enabling the service first so that the "restricted setting" message appears, then come back.
+If the option is missing, try enabling the service first so that the "restricted setting" message appears, then come back.
 
 ### Device-specific notes
 
 **Samsung (One UI)**
-- *Auto Blocker* can block USB debugging and installs from unknown sources. Turn it off, or disable the relevant sub-options, under **Settings → Security and privacy → Auto Blocker**.
-- To keep the service alive: **Settings → Apps → DriftScroll → Battery → Unrestricted**, and disable *Put unused apps to sleep*.
+- *Auto Blocker* can block installs from unknown sources and USB debugging. Disable it, or its relevant options, in **Settings → Security and privacy → Auto Blocker**.
+- To keep the service alive: **Settings → Apps → DriftScroll → Battery → Unrestricted**, and turn off *Put unused apps to sleep*.
 
 **Xiaomi (MIUI / HyperOS)**
 - Enable **Autostart** for DriftScroll.
@@ -56,17 +74,27 @@ Tip: if the option is missing, try enabling the service first so that the "restr
 - Lock the app in the recent apps list (long-press its card → lock icon).
 - If the panel does not appear, check *Display pop-up windows while running in the background*.
 
-## How to use
+## Usage
 
 | Action | Result |
 |---|---|
 | Tap ▼ | Start scrolling down |
 | Tap ▲ | Start scrolling up |
 | Tap ▼ or ▲ while scrolling | Stop |
-| Swipe on the screen while scrolling | Stop |
+| Swipe the screen while scrolling | Stop |
 | Drag a button | Move the panel |
 
 Speed and app selection are in the main screen of the app.
+
+## Troubleshooting
+
+| Problem | What to try |
+|---|---|
+| The panel does not appear | Check the app is ticked in *Choose apps*, the panel switch is on, and the service is enabled in Accessibility. Then switch to another app and back. |
+| The panel disappears after some time | Set battery usage to *Unrestricted* (see device notes above). |
+| The service turned itself off | Android disables accessibility services after a force stop or an app update. Enable it again. |
+| Scrolling does nothing in a specific app | Some apps (banking, protected apps) ignore or block accessibility gestures. |
+| A tap sometimes opens an item while I stop with a swipe | A known limitation: the automatic gesture can overlap with your finger. Using the panel buttons to stop avoids it. |
 
 ## How it works
 
@@ -74,22 +102,20 @@ DriftScroll uses an [AccessibilityService](https://developer.android.com/referen
 
 - Scrolling is performed with `dispatchGesture`: a chain of short, slow swipes launched back to back to simulate continuous scrolling.
 - The floating panel is a window of type `TYPE_ACCESSIBILITY_OVERLAY`, so no "Display over other apps" permission is needed.
-- The service listens to window changes to know which app is in the foreground and shows the panel only in the apps you selected.
+- The service listens to window changes to know which app is in the foreground, and shows the panel only in the apps you selected.
 - A tiny invisible window with `FLAG_WATCH_OUTSIDE_TOUCH` detects when you touch the screen, so a swipe stops the auto-scroll.
 
 ## Privacy
 
-- The app has **no network access code** and sends nothing anywhere.
-- The accessibility service reads **only the package name** of the app in the foreground, to decide whether to show the panel. It does not read, store or transmit screen content, text or input.
-- Settings (speed, selected apps) are stored locally on the device with `SharedPreferences`.
+- The app does **not** request the `INTERNET` permission and sends nothing anywhere.
+- When you enable the service, Android shows a warning that accessibility services can observe screen content. DriftScroll reads **only the package name** of the app in the foreground, to decide whether to show the panel. It does not read, store or transmit screen content, text or input.
+- Settings (speed, selected apps, panel on/off) are stored locally on the device with `SharedPreferences`.
 
 ## Known limitations
 
-- Each gesture is separate, so on some apps you may notice a very small pause between swipes.
-- Stopping through the buttons is immediate, while stopping with a finger swipe can take up to the end of the current stroke.
-- Some apps (banking apps, apps with protections) detect accessibility services and may ignore the gestures or block themselves.
-- The service is disabled by Android after a force stop or after installing a new APK: re-enable it in Accessibility settings.
-- Not intended for Google Play distribution: Play restricts the use of accessibility APIs to specific use cases.
+- Each gesture is separate, so some apps may show a very small pause between swipes.
+- Stopping with the panel buttons is immediate. Stopping with a finger swipe may let the current stroke finish first.
+- Not intended for Google Play: Play restricts accessibility APIs to specific use cases. APK distribution via GitHub Releases only.
 
 ## Build from source
 
@@ -99,7 +125,7 @@ Requirements:
 - .NET 10 SDK (the project targets `net10.0-android`)
 
 ```bash
-git clone https://github.com/<your-username>/DriftScroll.git
+git clone https://github.com/KumaCod3/DriftScroll.git
 cd DriftScroll
 dotnet build -c Release
 ```
@@ -120,7 +146,7 @@ dotnet publish -f net10.0-android -c Release \
 
 The APK is created in `bin/Release/net10.0-android/publish/`.
 
-> Never commit your keystore or its password to the repository.
+> Never commit your keystore or its password. Always sign updates with the same key, or Android will refuse to update an installed copy.
 
 ## Project structure
 
